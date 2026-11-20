@@ -10,7 +10,7 @@
   --bg:#f7f5ef; --page:#deddd8; --ink:#20201f; --text:#343431; --muted:#54544e;
   --red:#bd1528; --red-deep:#a31022; --dot:#d51b2e; --dark:#20211f; --pink:#ff929c;
   --card:#eae7de; --line:#c9c6be; --line-dark:#51514b; --on-dark:#f0eee7;
-  --ph-bg:#fff1b8; --ph-ink:#5c4a00; --note-bg:#fffbe6; --note-line:#e7c84a;
+  --f1:#20211f; --f2:#3a2a29; --f3:#5e2a2c; --f4:#8a1f28; --f5:#bd1528; --f6:#e21d2f; --ph-bg:#fff1b8; --ph-ink:#5c4a00; --note-bg:#fffbe6; --note-line:#e7c84a;
   --serif:Georgia,"Times New Roman",serif; --sans:"Helvetica Neue",Arial,sans-serif;
   --pad:clamp(20px,5vw,72px); --max:1180px;
 }
@@ -38,7 +38,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .top{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px}
 .brand{font:600 24px var(--serif);letter-spacing:-1px}
 .brand:after{content:"";display:inline-block;width:7px;height:7px;background:var(--dot);border-radius:50%;margin-left:7px}
-.notes-btn{font:600 13px var(--sans);letter-spacing:.5px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer}
+
 
 /* hero */
 .hero{border-top:0;padding-top:clamp(40px,7vw,96px)}
@@ -120,11 +120,6 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .next li:before{counter-increment:n;content:counter(n);display:block;font:400 40px var(--serif);color:var(--pink);margin-bottom:8px}
 .end{padding:36px 0 48px;font-size:14px;color:#a9a79f;background:var(--dark)}
 
-/* review notes layer */
-.why{display:none;margin-top:28px;background:var(--note-bg);color:#3d3420;border-left:3px solid var(--note-line);border-radius:6px;padding:14px 18px;font-size:15px;line-height:1.5;max-width:900px}
-.why b{color:#3d3420}
-body.notes .why{display:block}
-
 @media (max-width:900px){
   .grid2,.ai,.case,.packs{grid-template-columns:1fr}
   .path{grid-template-columns:1fr;gap:0}
@@ -135,7 +130,7 @@ body.notes .why{display:block}
   .now,.next,.tl{grid-template-columns:1fr;gap:28px}
   .pack{padding:26px}
 }
-@media (max-width:420px){ body{font-size:17px} .notes-btn{padding:7px 10px;font-size:12px} }
+@media (max-width:420px){ body{font-size:17px}  }
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
@@ -165,13 +160,39 @@ body.notes .why{display:block}
   .packs.three{grid-template-columns:1fr}
   .case{grid-template-columns:1fr}
 }
+
+/* funnel infographic */
+.fn{margin-top:52px}
+.fn-head{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:28px;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);padding-bottom:12px}
+.fn-head div:nth-child(2){color:var(--red-deep)}
+.fn-row{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:28px;align-items:center;border-top:1px solid var(--line)}
+.fn-seg{min-height:128px;clip-path:polygon(var(--a) 0,calc(100% - var(--a)) 0,calc(100% - var(--b)) 100%,var(--b) 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px calc(var(--b) + 5%);gap:6px}
+.fn-n{font:600 13px var(--sans);letter-spacing:1.5px;opacity:.75}
+.fn-t{font:400 21px/1.15 var(--serif)}
+.c1{background:var(--f1)} .c2{background:var(--f2)} .c3{background:var(--f3)} .c4{background:var(--f4)} .c5{background:var(--f5)} .c6{background:var(--f6)}
+.fn-lost,.fn-do{font-size:16px;line-height:1.45;color:var(--text);padding:18px 0}
+.fn-k{display:block;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:4px}
+.fn-lost .fn-k{color:var(--red-deep)} .fn-do .fn-k{color:var(--ink)}
+@media (min-width:901px){.fn-k{display:none}}
+.fn-lost{position:relative;padding-left:26px}
+.fn-lost:before{content:"";position:absolute;left:0;top:24px;width:14px;height:14px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.fn-res{grid-column:2/4;font:400 26px var(--serif);color:var(--red)}
+@media (max-width:900px){
+  .fn-head{display:none}
+  .fn-row{grid-template-columns:1fr;gap:0;padding:18px 0}
+  .fn-seg{min-height:96px;padding:12px calc(var(--b) + 6%)}
+  .fn-t{font-size:19px}
+  .fn-lost,.fn-do{padding:10px 0 0}
+  .fn-lost{padding-left:26px}
+  .fn-lost:before{top:16px}
+  .fn-res{grid-column:auto;text-align:center;padding-top:10px;font-size:22px}
+}
 </style>
 </head>
 <body>
 
 <div class="wrap top">
   <div class="brand">5 o'click</div>
-  <button class="notes-btn" id="nb" type="button">Показать пометки</button>
 </div>
 
 <!-- 1 -->
@@ -179,7 +200,6 @@ body.notes .why{display:block}
   <div class="kicker"><span class="n">01</span>Своя изба · SEO</div>
   <h1>Покупатель выбирает застройщика в интернете. <em>Сделаем так, чтобы он выбрал вас, а не конкурента</em></h1>
   <p class="lead">Разбираемся, как человек решает строить дом: что ищет, что сравнивает, чего опасается. И делаем так, чтобы ответ на каждый его вопрос был на вашем сайте, в Яндексе и Google, а не у конкурентов</p>
-  <div class="why"><b>Задача:</b> заголовок про задачу владельца (получить покупателя раньше конкурента), а не про поисковики. <b>Логика страницы:</b> клиент закрывает свои задачи, когда его покупатель закрывает свои на его сайте; SEO обеспечивает второе.</div>
 </div></section>
 
 <!-- 2 -->
@@ -187,13 +207,12 @@ body.notes .why{display:block}
   <div class="kicker"><span class="n">02</span>Ваши задачи</div>
   <h2>Что SEO должно дать <em>вашему бизнесу</em></h2>
   <div class="grid2">
-    <div class="task"><p>Стабильный поток заявок, без провалов между сезонами и рекламными бюджетами</p></div>
-    <div class="task"><p>Заявка дешевле, чем из Директа и с Авито, и меньше зависимость от рекламы</p></div>
-    <div class="task"><p>Первое место, где покупатель видит строительную компанию, когда ищет дом в Курске</p></div>
-    <div class="task"><p>Доверие до первого звонка: человек приходит уже уверенным, что вам можно доверить 8 млн</p></div>
+    <div class="task"><p>Привлечь на сайт максимум людей, которые ищут, где построить дом</p></div>
+    <div class="task"><p>Превратить как можно больше посетителей в заявки</p></div>
+    <div class="task"><p>Получать заявки не только из рекламы: поиск работает и тогда, когда рекламный бюджет на паузе</p></div>
+    <div class="task"><p>Доверие до первого звонка: человек приходит уже уверенным, что вам можно доверить строительство дома</p></div>
   </div>
   <div class="hint">Так мы понимаем ваши задачи. Поправьте нас на встрече</div>
-  <div class="why"><b>Задача:</b> показать, что говорим про его бизнес, а не про наши процессы (урок лида Гюльмиры). Подано как гипотеза – на встрече превращается в бриф.</div>
 </div></section>
 
 <!-- 3 -->
@@ -213,57 +232,44 @@ body.notes .why{display:block}
     <span>недорогой дом под ключ</span>
   </div>
   <div class="foot">Это примеры. Точный список того, как ищут ваши дома, собираем в начале работы, и под него расширяем сайт</div>
-  <div class="why"><b>Задача:</b> показать логику на уровне «мы понимаем, как ищут дома», без расшифровки кластеров. Примеры – по структуре сайта похожего застройщика из нашей практики (2 Этажа).</div>
 </div></section>
 
 <!-- 4 -->
 <section><div class="wrap">
   <div class="kicker"><span class="n">04</span>Путь к заявке</div>
   <h2>Где покупатель уходит к конкуренту <em>и что на каждом шаге делаем мы</em></h2>
-  <div class="funnel">
-    <div class="st" style="--w:100%">
-      <div class="st-n">1</div>
-      <div class="st-body">
-        <div class="st-t">Ищет в Яндексе и Google</div>
-        <div class="st-lost"><b>Уходит, если</b> вас нет в выдаче или вы ниже конкурентов</div>
-        <div class="st-do"><b>Делаем</b> собираем все, как вас могут искать, и расширяем сайт страницами под эти запросы; держим сайт технически чистым; работаем со ссылками</div>
-      </div>
-    </div>
-    <div class="st" style="--w:90%">
-      <div class="st-n">2</div>
-      <div class="st-body">
-        <div class="st-t">Видит ваш сниппет среди других</div>
-        <div class="st-lost"><b>Уходит, если</b> у конкурента описание понятнее и интереснее</div>
-        <div class="st-do"><b>Делаем</b> заголовки и описания страниц, в которых сразу видны цена «от», сроки и что за дом</div>
-      </div>
-    </div>
-    <div class="st" style="--w:80%">
-      <div class="st-n">3</div>
-      <div class="st-body">
-        <div class="st-t">Открывает страницу</div>
-        <div class="st-lost"><b>Уходит, если</b> страница не отвечает на его запрос: искал одноэтажный дом до 100 м², попал в общий каталог</div>
-        <div class="st-do"><b>Делаем</b> под каждый способ поиска – своя страница, которая отвечает сразу</div>
-      </div>
-    </div>
-    <div class="st" style="--w:70%">
-      <div class="st-n">4</div>
-      <div class="st-body">
-        <div class="st-t">Разбирается и решает, можно ли вам доверять</div>
-        <div class="st-lost"><b>Уходит, если</b> мало информации, непонятно, что входит в цену, кто эти люди и не обманут ли</div>
-        <div class="st-do"><b>Делаем</b> карточки проектов с планировками, составом «под ключ» и сроками; страницы построенных домов; отзывы; тексты, которые отвечают на вопросы</div>
-      </div>
-    </div>
-    <div class="st" style="--w:60%">
-      <div class="st-n">5</div>
-      <div class="st-body">
-        <div class="st-t">Считает и оставляет заявку</div>
-        <div class="st-lost"><b>Уходит, если</b> не нашел форму, в форме десять полей, непонятно, как купить</div>
-        <div class="st-do"><b>Делаем</b> проверяем, где люди уходят с сайта; калькулятор, формы и путь «как купить» – простые и заметные</div>
-      </div>
-    </div>
-    <div class="st st-end" style="--w:50%"><div class="st-n">✓</div><div class="st-body"><div class="st-t">Заявка у вас, а не у конкурента</div></div></div>
+  <div class="fn">
+  <div class="fn-head"><div></div><div>Уходит к конкуренту, если</div><div>Что делаем мы</div></div>
+  <div class="fn-row">
+    <div class="fn-seg c1" style="--a:0%;--b:4%"><span class="fn-n">1</span><span class="fn-t">Ищет в Яндексе и Google</span></div>
+    <div class="fn-lost"><span class="fn-k">Уходит, если</span>вас нет в выдаче или вы ниже конкурентов</div>
+    <div class="fn-do"><span class="fn-k">Делаем</span>собираем все, как вас могут искать, и расширяем сайт страницами под эти запросы; держим сайт технически чистым; работаем со ссылками</div>
   </div>
-  <div class="why"><b>Задача:</b> главный экран. Показать воронку покупателя, где он блокируется и какая наша работа снимает блок. <b>Закрывает:</b> «за что я плачу».</div>
+  <div class="fn-row">
+    <div class="fn-seg c2" style="--a:4%;--b:8%"><span class="fn-n">2</span><span class="fn-t">Видит ваш сниппет среди других</span></div>
+    <div class="fn-lost"><span class="fn-k">Уходит, если</span>у конкурента описание понятнее и интереснее</div>
+    <div class="fn-do"><span class="fn-k">Делаем</span>заголовки и описания страниц, в которых сразу видны цена «от», сроки и что за дом</div>
+  </div>
+  <div class="fn-row">
+    <div class="fn-seg c3" style="--a:8%;--b:12%"><span class="fn-n">3</span><span class="fn-t">Открывает страницу</span></div>
+    <div class="fn-lost"><span class="fn-k">Уходит, если</span>страница не отвечает на его запрос: искал одноэтажный дом до 100 м², попал в общий каталог</div>
+    <div class="fn-do"><span class="fn-k">Делаем</span>под каждый способ поиска – своя страница, которая отвечает сразу</div>
+  </div>
+  <div class="fn-row">
+    <div class="fn-seg c4" style="--a:12%;--b:16%"><span class="fn-n">4</span><span class="fn-t">Разбирается и решает, можно ли вам доверять</span></div>
+    <div class="fn-lost"><span class="fn-k">Уходит, если</span>мало информации, непонятно, что входит в цену, кто эти люди и не обманут ли</div>
+    <div class="fn-do"><span class="fn-k">Делаем</span>карточки проектов с планировками, составом «под ключ» и сроками; страницы построенных домов; отзывы; тексты, которые отвечают на вопросы</div>
+  </div>
+  <div class="fn-row">
+    <div class="fn-seg c5" style="--a:16%;--b:20%"><span class="fn-n">5</span><span class="fn-t">Считает и оставляет заявку</span></div>
+    <div class="fn-lost"><span class="fn-k">Уходит, если</span>не нашел форму, в форме десять полей, непонятно, как купить</div>
+    <div class="fn-do"><span class="fn-k">Делаем</span>проверяем, где люди уходят с сайта; калькулятор, формы и путь «как купить» – простые и заметные</div>
+  </div>
+  <div class="fn-row fn-last">
+    <div class="fn-seg c6" style="--a:20%;--b:23%"><span class="fn-n">✓</span><span class="fn-t">Заявка у вас</span></div>
+    <div class="fn-res">а не у конкурента</div>
+  </div>
+</div>
 </div></section>
 
 <!-- 5 -->
@@ -275,7 +281,6 @@ body.notes .why{display:block}
     <div><div class="t">Инструменты</div>Калькулятор стоимости и страница «Как купить»</div>
     <div><div class="t">Возможности</div><span class="ph">после аудита сайта и ответа о географии</span></div>
   </div>
-  <div class="why"><b>Задача:</b> показать, что смотрели его сайт. Только проверенные факты с главной https://www.svoyaizba.ru; выводы о потерях – после аудита.</div>
 </div></section>
 
 <!-- 6 -->
@@ -287,7 +292,6 @@ body.notes .why{display:block}
     <div>«Не работаем на потоке. Ставим четкие цели: планируем объем продаж, количество новых клиентов и стоимость их привлечения»</div>
     <div class="wide">Опыт агентства: <span class="ph">лет на рынке, проектов, команда</span></div>
   </div>
-  <div class="why"><b>Задача:</b> ответ клиенту, который «сам все автоматизирует»: наша ценность – знание ниши и ответственность за заявки, показанные фактами, а не лозунгом. Цитата – дословно с https://5oclick.ru.</div>
 </div></section>
 
 <!-- 7 -->
@@ -308,7 +312,6 @@ body.notes .why{display:block}
     <li>Ссылки на сайт с других площадок</li>
     <li>За заявками и позициями следим постоянно, раз в месяц – отчет с решениями и прогнозом</li>
   </ol>
-  <div class="why"><b>Задача:</b> один список для всех тарифов (тарифы отличаются темпом, не составом). Работы – из реальных проектов в стройке: 2 Этажа, Render House.</div>
 </div></section>
 
 <!-- 8 -->
@@ -330,17 +333,16 @@ body.notes .why{display:block}
       <div class="name">100 000 ₽</div>
       <div class="price">в месяц</div>
       <div class="when-t">Средний темп</div>
-      <ul><li><span class="ph">объемы от Андрея</span></li></ul>
+      <ul><li><span class="ph">уточняется</span></li></ul>
     </div>
     <div class="pack hot">
       <div class="name">120 000 ₽</div>
       <div class="price">в месяц</div>
       <div class="when-t">Нужно быстро обогнать конкурентов</div>
-      <ul><li><span class="ph">объемы от Андрея</span></li></ul>
+      <ul><li><span class="ph">уточняется</span></li></ul>
     </div>
   </div>
-  <div class="addon">Тексты: <span class="ph">входят в тариф или +20 000 ₽ – ждем ответ Андрея</span></div>
-  <div class="why"><b>Задача:</b> разница тарифов – в объеме работ в месяц и, значит, в скорости. Объемы 80 000 – из сетки «5oclick: SEO-projects-budget»; там же тексты входят в тариф, а Андрей пишет «копирайтинг допом по 20К» – противоречие, вопрос ему задан.</div>
+  <div class="addon">Тексты: <span class="ph">уточняется</span></div>
 </div></section>
 
 <!-- 9 -->
@@ -352,8 +354,7 @@ body.notes .why{display:block}
     <div><div class="bar"></div><div class="when">4-5 месяц</div><p>Рост позиций и первые заявки из поиска</p></div>
     <div><div class="bar"></div><div class="when">6+ месяцев</div><p>Стабильный поток, который не зависит от рекламного бюджета</p></div>
   </div>
-  <div class="foot"><span class="ph">сроки сверить с кейсом 2 Этажа</span></div>
-  <div class="why"><b>Задача:</b> честно назвать сроки. Рост позиций – 4-5 месяц, по оценке Кейт.</div>
+  <div class="foot"><span class="ph">уточняется</span></div>
 </div></section>
 
 <!-- 10 -->
@@ -372,8 +373,7 @@ body.notes .why{display:block}
       <a href="https://domrnr.ru/" target="_blank" rel="noopener">https://domrnr.ru/</a>
     </div>
   </div>
-  <div class="foot"><span class="ph">что было → что стало по обоим кейсам: заявки, трафик, позиции, цифры от Андрея</span></div>
-  <div class="why"><b>Задача:</b> снять риск «а вы умеете в нашей нише». Кейс показывать результатом для бизнеса.</div>
+  <div class="foot"><span class="ph">уточняется</span></div>
 </div></section>
 
 <!-- 11 -->
@@ -385,7 +385,6 @@ body.notes .why{display:block}
     <div class="row"><div class="lbl"><span>Год SEO</span><b>от 960 000 ₽</b></div><div class="track"><div class="fill" style="width:12%"></div></div></div>
   </div>
   <div class="big-out">Один проданный дом из поиска <em>перекрывает год работы</em></div>
-  <div class="why"><b>Задача:</b> перевести цену в масштаб его чека. Только выручка, без маржи и процентов: маржинальность застройщика неизвестна. 960 000 = 80 000 × 12; 8 000 000 – минимальная цена в каталоге.</div>
 </div></section>
 
 <!-- 12 -->
@@ -397,17 +396,8 @@ body.notes .why{display:block}
     <li>Уточним географию: Курск и область или еще Подмосковье</li>
     <li>Покажем, с чего начнем в первый месяц</li>
   </ol>
-  <div class="why"><b>Задача:</b> встреча продолжает страницу, а не начинает знакомство с нуля.</div>
 </div></section>
 <div class="end"><div class="wrap">5 o'click</div></div>
 
-<script>
-(function(){
-  var b=document.body, btn=document.getElementById('nb');
-  function set(on){ b.classList.toggle('notes',on); btn.textContent=on?'Скрыть пометки':'Показать пометки'; }
-  set(/[?&]notes\b/.test(location.search));
-  btn.addEventListener('click',function(){ set(!b.classList.contains('notes')); });
-})();
-</script>
 </body>
 </html>
