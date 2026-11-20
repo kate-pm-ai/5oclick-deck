@@ -306,6 +306,21 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .m1 b{display:block;font:400 19px/1.2 var(--serif);color:#fff;margin-bottom:6px}
 @media (max-width:1100px){.m1 ul{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.m1 ul{grid-template-columns:1fr}}
+.wcols{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:52px}
+.wc{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff}
+.wc-start{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.wc-tag{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.wc-start .wc-tag{color:var(--pink)}
+.wc-t{font:400 30px var(--serif);margin:8px 0 16px}
+.wc ol{margin:0;padding:0;list-style:none;counter-reset:c}
+.wc li{counter-increment:c;position:relative;padding:10px 0 10px 34px;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.wc-start li{border-color:var(--line-dark);color:#e5e2da}
+.wc li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:11px;font:600 12px var(--sans);color:var(--red)}
+.wc-start li:before{color:var(--pink)}
+.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.choose div{font-size:16px;color:var(--muted);padding:14px 0;border-top:2px solid var(--red)}
+.choose b{display:block;font:400 21px var(--serif);color:var(--ink);margin-bottom:4px}
+@media (max-width:900px){.wcols,.choose{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -407,13 +422,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 <section><div class="wrap">
   <div class="kicker"><span class="n">05</span>Что мы делаем</div>
   <h2>Работы, которые <em>входят в любой тариф</em></h2>
-  <div class="wk">
-    <div><div class="wk-t"><span>1</span>Чтобы вас нашли</div><ul><li>Находим все, как ищут ваши дома, и достраиваем сайт новыми разделами под этот спрос</li><li>Убираем технические ошибки, из-за которых поисковики показывают сайт ниже</li><li>Наращиваем ссылки, которые поднимают сайт над конкурентами</li></ul></div>
-    <div><div class="wk-t"><span>2</span>Чтобы выбрали вас</div><ul><li>Разбираем конкурентов: что есть у них и чего нет у вас – и закрываем этот разрыв</li><li>Делаем описания в выдаче, по которым вас выбирают еще до клика: цена, сроки, суть</li></ul></div>
-    <div><div class="wk-t"><span>3</span>Чтобы вам поверили</div><ul><li>Проверяем каталог и карточки глазами покупателя и доводим их до решения о покупке, по лучшим решениям рынка</li><li>Пишем тексты и ответы на частые вопросы покупателей</li><li>Показываем построенные дома и отзывы</li></ul></div>
-    <div><div class="wk-t"><span>4</span>Чтобы оставили заявку</div><ul><li>Видим каждую заявку и знаем, откуда она пришла</li><li>Находим, где люди уходят с сайта, и упрощаем путь к заявке: формы, калькулятор, «как купить»</li></ul></div>
-  </div>
-  <div class="foot">Следим за позициями и заявками постоянно, раз в месяц – отчет: что сделано, что изменилось и что дальше</div>
+  <div class="wcols"><div class="wc wc-start"><div class="wc-tag">Первый месяц</div><div class="wc-t">Старт</div><ol><li>Технический аудит сайта и список критичных правок</li><li>Сбор и кластеризация семантического ядра</li><li>Анализ конкурентов</li><li>Аудит аналитики и целей в Метрике и вебмастерах</li><li>Настройка мониторинга позиций в Яндексе и Google</li><li>Ссылочная стратегия</li><li>ТЗ на оптимизацию и создание коммерческих страниц</li><li>Внедрение критичных правок и метатегов</li><li>Стратегия продвижения и план на второй месяц</li></ol></div><div class="wc "><div class="wc-tag">Регулярно</div><div class="wc-t">Каждый месяц</div><ol><li>Оптимизация страниц, метатеги и сниппеты</li><li>Создание новых разделов и страниц по ТЗ</li><li>Тексты, публикация и перелинковка</li><li>Технический мониторинг и контроль индексации</li><li>Ссылки</li><li>Отчет: позиции, трафик, заявки, что сделано, план на следующий месяц</li></ol></div><div class="wc "><div class="wc-tag">По мере развития</div><div class="wc-t">По ходу работы</div><ol><li>Аудит удобства главной, каталога и карточек проектов</li><li>Анализ конверсии: формы, калькулятор, путь к заявке</li><li>Страницы построенных домов, отзывы на картах</li><li>С 3 месяца – работа с экспертностью и доверием</li><li>С 4 месяца – статьи</li></ol></div></div>
 </div></section>
 
 <!-- 6 -->
@@ -442,27 +451,28 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 <section><div class="wrap">
   <div class="kicker"><span class="n">07</span>Тарифы</div>
   <h2>Одни работы, <em>разный темп</em></h2>
-  <p class="lead">Чем больше вкладываете, тем больше страниц, текстов и ссылок мы делаем в месяц – и тем быстрее вы обгоняете конкурентов</p>
+  <p class="lead">Работы во всех тарифах одни и те же. Отличается темп: сколько страниц, текстов и ссылок мы делаем в месяц. Чем больше работ в месяц, тем быстрее вы обгоняете конкурентов</p>
   <div class="tariffs">
     <div class="tf">
       <div class="tf-s">Есть время</div>
       <div class="tf-p">80 000 ₽ <small>в месяц</small></div>
-      <p>Идем постепенно. Подходит, если важно стабильно расти без больших вложений</p>
-      <ul><li><b>25</b> часов работы SEO-специалиста</li><li><b>12</b> текстов</li><li><b>10</b> ссылок</li></ul>
+      <p>Подходит, если сроки не горят. Идем постепенно, растем стабильно, без больших вложений</p>
+      <ul><li><b>25</b> часов SEO-специалиста</li><li><b>12</b> текстов</li><li><b>10</b> ссылок</li></ul>
     </div>
     <div class="tf">
       <div class="tf-s">Средний темп</div>
       <div class="tf-p">100 000 ₽ <small>в месяц</small></div>
-      <p>Больше страниц и ссылок в месяц – результат приходит быстрее</p>
-      <ul><li><b>31</b> час работы SEO-специалиста</li><li><b>15</b> текстов</li><li><b>12</b> ссылок</li></ul>
+      <p>Подходит, если хочется результата быстрее. На четверть больше работ в месяц, чем в первом тарифе</p>
+      <ul><li><b>31</b> час SEO-специалиста</li><li><b>15</b> текстов</li><li><b>12</b> ссылок</li></ul>
     </div>
     <div class="tf tf-hot">
       <div class="tf-s">Нужно быстро обогнать конкурентов</div>
       <div class="tf-p">120 000 ₽ <small>в месяц</small></div>
-      <p>Максимум работ в месяц: больше новых страниц, текстов и ссылок – быстрее забираем выдачу у конкурентов</p>
-      <ul><li><b>37</b> часов работы SEO-специалиста</li><li><b>18</b> текстов</li><li><b>15</b> ссылок</li></ul>
+      <p>Подходит, если важно как можно быстрее подвинуть конкурентов и занять максимум выдачи. В полтора раза больше страниц, текстов и ссылок в месяц, чем в первом тарифе</p>
+      <ul><li><b>37</b> часов SEO-специалиста</li><li><b>18</b> текстов</li><li><b>15</b> ссылок</li></ul>
     </div>
   </div>
+  <div class="choose"><div><b>Сроки не горят</b>«Есть время»</div><div><b>Хотите быстрее</b>«Средний темп»</div><div><b>Конкуренты уже впереди</b>«Нужно быстро обогнать»</div></div>
   <div class="addon">Дополнительные тексты к любому тарифу: <b>+20 000 ₽</b> в месяц – около 14 текстов</div>
 </div></section>
 
@@ -472,11 +482,11 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
   <h2>Что вы получаете <em>каждый месяц</em></h2>
   <div class="get">
     <div><div class="bar"></div><div class="when">1 месяц</div><div class="g-h">Понимаете, где теряете покупателей и как их вернуть</div><ul><li>Аудит сайта и срочные исправления</li><li>Анализ спроса и конкурентов</li><li>Стратегия: что делаем и в каком порядке</li></ul></div>
-    <div><div class="bar"></div><div class="when">2-3 месяц</div><div class="g-h">Сайт начинает ловить больше запросов</div><ul><li>Новые разделы и страницы под спрос</li><li>Тексты и ответы на вопросы покупателей</li><li>Прогноз: сколько посетителей ждать через квартал, полгода и год</li><li>Первые заявки по запросам, где сайт уже близко к топу</li></ul></div>
+    <div><div class="bar"></div><div class="when">2-3 месяц</div><div class="g-h">Сайт начинает ловить больше запросов</div><ul><li>Новые разделы и страницы под спрос</li><li>Тексты и ответы на вопросы покупателей</li><li>Первые заявки по запросам, где сайт уже близко к топу</li></ul></div>
     <div><div class="bar"></div><div class="when">4-5 месяц</div><div class="g-h">Растут позиции и заявки</div><ul><li>Рост по основным запросам</li><li>Статьи для тех, кто только выбирает дом</li><li>Построенные дома и отзывы работают на доверие</li></ul></div>
     <div><div class="bar"></div><div class="when">6+ месяцев</div><div class="g-h">Стабильный поток заявок</div><ul><li>Заявки из поиска идут каждый месяц</li><li>Каждая заявка обходится дешевле</li><li>Расширяем охват на новые запросы</li></ul></div>
   </div>
-  <div class="ex"><div class="ex-t">Так это было у «2 Этажей» за первые два месяца</div><ul><li>Стратегия с точками роста</li><li>Новые разделы каталога по спросу и конкурентам</li><li>Ссылочная стратегия</li><li>Аудит удобства карточек домов</li><li>Прогноз трафика</li><li>Тексты для карточек и ответы на частые вопросы</li></ul></div>
+  <div class="ex"><div class="ex-t">Так это было у «2 Этажей» за первые два месяца</div><ul><li>Стратегия с точками роста</li><li>Новые разделы каталога по спросу и конкурентам</li><li>Ссылочная стратегия</li><li>Аудит удобства карточек домов</li><li>Тексты для карточек и ответы на частые вопросы</li></ul></div>
 </div></section>
 
 <!-- 9 -->
