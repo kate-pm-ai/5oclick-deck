@@ -321,6 +321,15 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .choose div{font-size:16px;color:var(--muted);padding:14px 0;border-top:2px solid var(--red)}
 .choose b{display:block;font:400 21px var(--serif);color:var(--ink);margin-bottom:4px}
 @media (max-width:900px){.wcols,.choose{grid-template-columns:1fr}}
+.team{margin-top:52px;background:var(--card);border-radius:14px;padding:30px}
+.team-t{font:400 28px var(--serif);margin-bottom:18px}
+.team-g{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.team-g div{font-size:15px;line-height:1.4;color:var(--text);border-top:2px solid var(--red);padding-top:12px}
+.team-g b{display:block;font:400 19px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
+.team p{margin:20px 0 0;font-size:17px;color:var(--ink)}
+@media (max-width:1100px){.team-g{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.team-g{grid-template-columns:1fr}}
+.cs-x{font-size:14px;color:var(--muted);line-height:1.3}.cs-x span{display:block;font:400 20px var(--serif);color:var(--red-deep)}
 </style>
 </head>
 <body>
@@ -493,26 +502,35 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
   <div class="kicker"><span class="n">09</span>Кейсы</div>
   <h2>Мы уже работали <em>со строительными компаниями</em></h2>
   <div class="cases">
-    <div class="cs"><img src="img/2-etazha.jpg" alt="Сайт «2 Этажа»" loading="lazy"><div class="cs-b">
+    <div class="cs"><img src="img/2-etazha.jpg" alt="Сайт «2 Этажа»"><div class="cs-b">
       <div class="cs-n">«2 Этажа»</div><div class="cs-d">Застройщик частных домов, Барнаул</div>
       <ul><li>Стратегия с точками роста</li><li>Новые разделы каталога по спросу и конкурентам</li><li>Аудит удобства карточек домов</li></ul>
       <div class="cs-r">Ведем с сентября 2026</div>
       <a href="https://2-etazha.ru/" target="_blank" rel="noopener">https://2-etazha.ru/</a></div></div>
-    <div class="cs"><img src="img/domrnr.jpg" alt="Сайт «Render House»" loading="lazy"><div class="cs-b">
+    <div class="cs"><img src="img/domrnr.jpg" alt="Сайт «Render House»"><div class="cs-b">
       <div class="cs-n">«Render House»</div><div class="cs-d">Дома под ключ, Москва и область</div>
       <ul><li>Шаблон продающей страницы по лучшим решениям конкурентов</li><li>Разводящие страницы под тип дома</li><li>Перенастроили статьи с нецелевых заявок на целевые</li></ul>
-      <div class="cs-r"><b>×3,6</b> поисковый трафик за 5 месяцев: 1 801 → 6 568 посетителей</div>
+      <div class="cs-r"><b>×3,6</b>поисковый трафик за 5 месяцев: 1 801 → 6 568 посетителей</div><div class="cs-x"><span>32 532</span>посетителя в месяц на пике</div><div class="cs-x"><span>364 → 467</span>запросов в топ-10</div>
       <a href="https://domrnr.ru/" target="_blank" rel="noopener">https://domrnr.ru/</a></div></div>
-    <div class="cs"><img src="img/akademik.jpg" alt="Сайт «Академик Строй»" loading="lazy"><div class="cs-b">
+    <div class="cs"><img src="img/akademik.jpg" alt="Сайт «Академик Строй»"><div class="cs-b">
       <div class="cs-n">«Академик Строй»</div><div class="cs-d">Дома под ключ, Москва</div>
       <ul><li>Аудит и стратегия продвижения</li><li>Ядро запросов и структура сайта</li><li>ТЗ на каталоги</li></ul>
       <a href="https://akademik-stroy.ru/" target="_blank" rel="noopener">https://akademik-stroy.ru/</a></div></div>
-    <div class="cs"><img src="img/ecoderevo.jpg" alt="Сайт «Эко Дерево»" loading="lazy"><div class="cs-b">
+    <div class="cs"><img src="img/ecoderevo.jpg" alt="Сайт «Эко Дерево»"><div class="cs-b">
       <div class="cs-n">«Эко Дерево»</div><div class="cs-d">Пиломатериалы, Москва и область</div>
       <ul><li>Прототипы ключевых страниц</li><li>Раздел каталога с ценами и характеристиками</li><li>Тексты для страниц</li></ul>
       <div class="cs-r"><b>×2,3</b> поисковый трафик за 3 месяца: 1 095 → 2 553 посетителя</div>
       <a href="https://eco-derevo.ru/" target="_blank" rel="noopener">https://eco-derevo.ru/</a></div></div>
   </div>
+  <div class="team"><div class="team-t">Кто работает над вашим проектом</div>
+    <div class="team-g">
+      <div><b>Руководитель проекта</b>собирает команду под ваш проект, отвечает за план, сроки и результат</div>
+      <div><b>Старший SEO-специалист</b>стратегия, запросы, структура сайта, ТЗ</div>
+      <div><b>Аналитик</b>позиции, трафик, заявки и что за ними стоит</div>
+      <div><b>Контент-менеджер</b>вносит правки и публикует страницы через админку</div>
+      <div><b>Копирайтеры</b>тексты под запросы и вопросы покупателей</div>
+    </div>
+    <p>Под каждый проект подбираем специалистов, которые уже работали в вашей нише</p></div>
   <div class="quote">«Не работаем на потоке. Ставим четкие цели: планируем объем продаж, количество новых клиентов и стоимость их привлечения»</div>
   <div class="exp"><div><b>500+</b>проектов</div><div><b>15 лет</b>на рынке</div></div>
 </div></section>
@@ -533,9 +551,9 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
   <div class="kicker"><span class="n">11</span>Следующий шаг</div>
   <h2>Обсудим <em>на встрече</em></h2>
   <ol class="next">
-    <li>Проверим, верно ли мы поняли ваши задачи</li>
-    <li>Уточним географию: Курск и область или еще Подмосковье</li>
-    <li>Покажем, с чего начнем в первый месяц</li>
+    <li>Разберем ваши задачи и приоритеты: что и кому продавать в первую очередь</li>
+    <li>Сверим, правильно ли мы поняли задачу, чтобы оказаться на одной странице</li>
+    <li>Соберем вводные: география, сезонность, что уже пробовали – чтобы точно спланировать старт</li>
   </ol>
 </div></section>
 <div class="end"><div class="wrap">5 o'click</div></div>
