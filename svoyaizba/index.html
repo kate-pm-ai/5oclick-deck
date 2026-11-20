@@ -278,6 +278,27 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .logo{height:44px;width:auto;display:block}
 .proof{margin-top:28px;font-size:17px;color:var(--muted);border-left:2px solid var(--red);padding:4px 0 4px 16px}
 .g-p{margin-top:auto;padding-top:10px;font-style:normal;font-size:14px;font-weight:600;color:var(--pink)}
+.mech{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:0;margin-top:36px;max-width:1000px}
+.mech>div{position:relative;background:var(--card);padding:20px 34px 20px 22px;font-size:18px;line-height:1.35;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-right:-10px}
+.mech>div:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.mech span{display:block;font:600 12px var(--sans);letter-spacing:1.4px;color:var(--red);margin-bottom:4px}
+.mech .m-end{background:var(--red);color:#fff}
+.mech .m-end span{color:#ffd0d4}
+.get{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.get .bar{height:8px;border-radius:4px;margin-bottom:18px}
+.get>div:nth-child(1) .bar{background:#5c5a54}.get>div:nth-child(2) .bar{background:#8a1f28}.get>div:nth-child(3) .bar{background:var(--red)}.get>div:nth-child(4) .bar{background:var(--pink)}
+.get .when{font:600 13px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--pink)}
+.get .g-h{font:400 23px/1.2 var(--serif);color:#fff;margin:10px 0 12px}
+.get ul{margin:0;padding:0;list-style:none}
+.get li{padding:8px 0;border-top:1px solid var(--line-dark);font-size:15px;line-height:1.4;color:#d9d6ce}
+.ex{margin-top:40px;border:1px solid var(--line-dark);border-radius:14px;padding:24px 28px}
+.ex-t{font:400 22px var(--serif);color:var(--pink);margin-bottom:12px}
+.ex ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 28px}
+.ex li{font-size:15px;color:#d9d6ce;padding-left:16px;position:relative}
+.ex li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+@media (max-width:1100px){.get{grid-template-columns:1fr 1fr}.ex ul{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.mech{grid-template-columns:1fr}.mech>div,.mech>div:first-child{clip-path:none;margin:0 0 6px;border-radius:8px}.get,.ex ul{grid-template-columns:1fr}}
+.exp{display:flex;gap:56px;margin-top:36px}.exp b{display:block;font:400 54px/1 var(--serif);color:var(--red)}.exp div{font-size:16px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -289,7 +310,13 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 <!-- 1 -->
 <section class="hero"><div class="wrap">
   <div class="kicker"><span class="n">01</span>Своя изба · SEO</div>
-  <h1>Покупатель выбирает застройщика в поиске. <em>Пусть выбирает вас</em></h1>
+  <h1>Больше покупателей из поиска. <em>У вас, а не у конкурентов</em></h1>
+  <div class="mech">
+    <div><span>1</span>Покупатель ищет дом</div>
+    <div><span>2</span>Находит на вашем сайте ответы на все свои вопросы</div>
+    <div class="m-end"><span>3</span>Оставляет заявку вам</div>
+  </div>
+  <p class="lead">Мы прорабатываем каждый вопрос вашего покупателя, от выбора проекта до заявки. Кто закрыл его вопросы, у того он и покупает</p>
   <div class="benefits">
     <div><span class="b-i">↗</span>Больше людей, которые ищут дом, приходят к вам, а не к конкурентам</div>
     <div><span class="b-i">✓</span>Больше из них оставляют заявку</div>
@@ -368,12 +395,12 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
   <div class="kicker"><span class="n">05</span>Что мы делаем</div>
   <h2>Работы, которые <em>входят в любой тариф</em></h2>
   <div class="wk">
-    <div><div class="wk-t"><span>1</span>Чтобы вас нашли</div><ul><li>Структура сайта под все способы поиска: подборки домов по площади, этажности, числу спален, стилю и бюджету</li><li>Техническое состояние сайта</li><li>Ссылки на сайт с других площадок</li></ul></div>
-    <div><div class="wk-t"><span>2</span>Чтобы выбрали вас</div><ul><li>Сниппеты, в которых цена, сроки и суть видны еще в выдаче</li><li>Разбор застройщиков в вашем регионе: что есть у них и чего нет у вас – в план работ</li></ul></div>
-    <div><div class="wk-t"><span>3</span>Чтобы вам поверили</div><ul><li>Карточки проектов с планировками, составом «под ключ» и сроками</li><li>Страницы построенных домов с фото и адресами</li><li>Отзывы и рейтинг на сайте и на картах</li><li>Тексты для страниц</li></ul></div>
-    <div><div class="wk-t"><span>4</span>Чтобы оставили заявку</div><ul><li>Удобный калькулятор, формы и путь «как купить»</li><li>Страницы под ваши сценарии покупки, например дом на участке клиента</li></ul></div>
+    <div><div class="wk-t"><span>1</span>Чтобы вас нашли</div><ul><li>Находим все, как ищут ваши дома, и достраиваем сайт новыми разделами под этот спрос</li><li>Убираем технические ошибки, из-за которых поисковики показывают сайт ниже</li><li>Наращиваем ссылки, которые поднимают сайт над конкурентами</li></ul></div>
+    <div><div class="wk-t"><span>2</span>Чтобы выбрали вас</div><ul><li>Разбираем конкурентов: что есть у них и чего нет у вас – и закрываем этот разрыв</li><li>Делаем описания в выдаче, по которым вас выбирают еще до клика: цена, сроки, суть</li></ul></div>
+    <div><div class="wk-t"><span>3</span>Чтобы вам поверили</div><ul><li>Проверяем каталог и карточки глазами покупателя и доводим их до решения о покупке, по лучшим решениям рынка</li><li>Пишем тексты и ответы на частые вопросы покупателей</li><li>Показываем построенные дома и отзывы</li></ul></div>
+    <div><div class="wk-t"><span>4</span>Чтобы оставили заявку</div><ul><li>Видим каждую заявку и знаем, откуда она пришла</li><li>Находим, где люди уходят с сайта, и упрощаем путь к заявке: формы, калькулятор, «как купить»</li></ul></div>
   </div>
-  <div class="foot">За заявками и позициями следим постоянно, раз в месяц – отчет с решениями и прогнозом</div>
+  <div class="foot">Следим за позициями и заявками постоянно, раз в месяц – отчет: что сделано, что изменилось и что дальше</div>
 </div></section>
 
 <!-- 6 -->
@@ -428,14 +455,15 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 
 <!-- 8 -->
 <section class="dark"><div class="wrap">
-  <div class="kicker"><span class="n">08</span>Чего ждать и когда</div>
+  <div class="kicker"><span class="n">08</span>Что вы получаете</div>
   <h2>Что вы получаете <em>каждый месяц</em></h2>
-  <div class="tl4">
-    <div><div class="bar"></div><div class="when">1 месяц</div><p>Стратегия у вас на руках, первые исправления на сайте</p></div>
-    <div><div class="bar"></div><div class="when">2-3 месяц</div><p>Новые страницы. Первые заявки – по запросам, где вы уже близко к топу</p></div>
-    <div><div class="bar"></div><div class="when">4-5 месяц</div><p>Рост позиций по основным запросам, заявок больше</p></div>
-    <div><div class="bar"></div><div class="when">6+ месяцев</div><p>Стабильный поток, заявка из поиска дешевеет</p></div>
+  <div class="get">
+    <div><div class="bar"></div><div class="when">1 месяц</div><div class="g-h">Понимаете, где теряете покупателей и как их вернуть</div><ul><li>Аудит сайта и срочные исправления</li><li>Анализ спроса и конкурентов</li><li>Стратегия: что делаем и в каком порядке</li></ul></div>
+    <div><div class="bar"></div><div class="when">2-3 месяц</div><div class="g-h">Сайт начинает ловить больше запросов</div><ul><li>Новые разделы и страницы под спрос</li><li>Тексты и ответы на вопросы покупателей</li><li>Прогноз: сколько посетителей ждать через квартал, полгода и год</li><li>Первые заявки по запросам, где сайт уже близко к топу</li></ul></div>
+    <div><div class="bar"></div><div class="when">4-5 месяц</div><div class="g-h">Растут позиции и заявки</div><ul><li>Рост по основным запросам</li><li>Статьи для тех, кто только выбирает дом</li><li>Построенные дома и отзывы работают на доверие</li></ul></div>
+    <div><div class="bar"></div><div class="when">6+ месяцев</div><div class="g-h">Стабильный поток заявок</div><ul><li>Заявки из поиска идут каждый месяц</li><li>Каждая заявка обходится дешевле</li><li>Расширяем охват на новые запросы</li></ul></div>
   </div>
+  <div class="ex"><div class="ex-t">Так это было у «2 Этажей» за первые два месяца</div><ul><li>Стратегия с точками роста</li><li>Новые разделы каталога по спросу и конкурентам</li><li>Ссылочная стратегия</li><li>Аудит удобства карточек домов</li><li>Прогноз трафика</li><li>Тексты для карточек и ответы на частые вопросы</li></ul></div>
 </div></section>
 
 <!-- 9 -->
@@ -464,7 +492,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
       <a href="https://eco-derevo.ru/" target="_blank" rel="noopener">https://eco-derevo.ru/</a></div></div>
   </div>
   <div class="quote">«Не работаем на потоке. Ставим четкие цели: планируем объем продаж, количество новых клиентов и стоимость их привлечения»</div>
-  <div class="foot">Опыт агентства: <span class="ph">лет на рынке, проектов, команда</span></div>
+  <div class="exp"><div><b>500+</b>проектов</div><div><b>15 лет</b>на рынке</div></div>
 </div></section>
 
 <!-- 10 -->
