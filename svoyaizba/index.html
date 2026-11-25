@@ -338,6 +338,12 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .tariffs.two{grid-template-columns:1fr 1fr}
 .tf-c{margin-top:12px;font-size:15px;color:var(--muted)}.tf-hot .tf-c{color:#c9c6be}.tf-c b{color:var(--ink)}.tf-hot .tf-c b{color:#fff}
 .copy{margin-top:20px;padding:20px 26px;border:1px dashed var(--line);border-radius:12px;font-size:17px;line-height:1.5;color:var(--text)}.copy b{color:var(--ink)}
+.included{margin-top:20px;padding:26px 30px;background:var(--card);border-radius:14px}
+.included h3{margin:0 0 18px;font:400 28px var(--serif);color:var(--ink)}
+.included ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin:0;padding:0;list-style:none}
+.included li{position:relative;padding-left:28px;font-size:16px;line-height:1.4;color:var(--text)}
+.included li::before{content:"✓";position:absolute;left:0;top:0;color:var(--red);font-weight:700}
+@media (max-width:700px){.included{padding:22px}.included ul{grid-template-columns:1fr}}
 @media (max-width:900px){.tariffs.two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -465,27 +471,36 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 <section><div class="wrap">
   <div class="kicker"><span class="n">07</span>Тарифы</div>
   <h2>Одни работы, <em>разный темп</em></h2>
-  <p class="lead">В оба тарифа входит все: аудиты, технический мониторинг, аналитика, работа с удобством сайта, страницы, ссылки и отчетность. Тарифы отличаются количеством часов работы, а значит, скоростью: как быстро вы занимаете выдачу</p>
+  <p class="lead">В оба тарифа входит полный комплекс SEO-работ. Тарифы отличаются темпом: количеством часов, ссылок и страниц в работе</p>
   <div class="tariffs two">
     <div class="tf">
       <div class="tf-s">Оптимальный</div>
-      <div class="tf-p">100 000 ₽ <small>в месяц</small></div>
+      <div class="tf-p">90 000 ₽ <small>в месяц</small></div>
       <p>Подходит, если сроки не горят. Растем стабильно и последовательно</p>
-      <ul><li><b>5</b> страниц в работе в месяц</li><li><b>15</b> ссылок</li><li><b>30</b> часов SEO-специалиста</li></ul>
-      <div class="tf-6">За полгода – <b>30</b> страниц, 30 точек входа из поиска</div>
-      <div class="tf-c">Контент для страниц: <b>+20 000 ₽</b> · итого 120 000 ₽ в месяц</div>
+      <ul><li>ориентировочно <b>5-7</b> страниц в работе ежемесячно</li><li><b>15</b> ссылок</li><li><b>30</b> часов SEO-специалиста</li></ul>
     </div>
     <div class="tf tf-hot">
       <div class="tf-s">Максимальный</div>
-      <div class="tf-p">130 000 ₽ <small>в месяц</small></div>
-      <p>Подходит, если важно как можно быстрее обогнать конкурентов и занять максимум выдачи. Вдвое больше страниц в месяц</p>
-      <ul><li><b>10</b> страниц в работе в месяц</li><li><b>20</b> ссылок</li><li><b>40</b> часов SEO-специалиста</li></ul>
-      <div class="tf-6">За полгода – <b>60</b> страниц, 60 точек входа из поиска</div>
-      <div class="tf-c">Контент для страниц: <b>+30 000 ₽</b> · итого 160 000 ₽ в месяц</div>
+      <div class="tf-p">120 000 ₽ <small>в месяц</small></div>
+      <p>Подходит, если важно быстрее расширять охват и занимать выдачу по приоритетным направлениям</p>
+      <ul><li>ориентировочно <b>8-10</b> страниц в работе ежемесячно</li><li><b>20</b> ссылок</li><li><b>40</b> часов SEO-специалиста</li></ul>
     </div>
   </div>
-  <div class="entry"><div class="entry-n"><span>30</span>или<span class="big">60</span></div><p><b>Каждая страница – отдельная точка входа из поиска:</b> своя группа запросов, по которой покупатель находит вас. Чем больше точек входа, тем быстрее вы забираете выдачу у конкурентов</p></div>
-  <div class="copy"><b>Контент для страниц</b> готовится по ТЗ SEO-специалиста: под запросы конкретной страницы, с ответами на вопросы покупателей и фактами о ваших домах. Перед размещением каждый текст проверяет SEO-специалист – на соответствие запросам, структуре страницы и требованиям поисковиков. Стоимость контента – 20 000 ₽ в «Оптимальном» и 30 000 ₽ в «Максимальном» в месяц</div>
+  <div class="copy"><b>Страницы в работе</b> - это новые коммерческие страницы, информационные статьи и on-page оптимизация существующих страниц. Конкретный состав определяется ежемесячно на основании семантики, текущих приоритетов и результатов продвижения.</div>
+  <div class="included">
+    <h3>В оба тарифа включено</h3>
+    <ul>
+      <li>Работа SEO-специалиста и аналитика</li>
+      <li>Работа контент-менеджера</li>
+      <li>Подготовка, редактура и размещение контента</li>
+      <li>Технические аудиты и мониторинг</li>
+      <li>UX-аудиты и рекомендации</li>
+      <li>Подготовка технических заданий</li>
+      <li>Работа с шаблонами страниц</li>
+      <li>Подбор площадок и закупка ссылок в пределах тарифа</li>
+      <li>Регулярная аналитика и отчетность</li>
+    </ul>
+  </div>
 </div></section>
 
 <!-- 8 -->
